@@ -4,11 +4,11 @@
   "layout": {
     "navigation": {
       "logo": "https://www.esa.int/extension/pillars/design/pillars/images/ESA_Logo.svg",
-      "title": "ADAPTA-IF"
+      "title": "Geospatial Explorer - Custom Config"
     }
   },
   "interfaceGroups": [
-    "Interface group 1",
+    "Crop extent",
     "Interface group 2",
     "Interface group 3"
   ],
@@ -22,12 +22,38 @@
     "projection": "EPSG:3857"
   },
   "workflows": [],
+  "stories": [],
   "services": [],
   "sources": [
     {
-      "name": "Open StreetMap",
+      "name": "Sentinel",
       "isActive": true,
       "isBaseLayer": true,
+      "data": [
+        {
+          "url": "https://tiles.maps.eox.at/wms",
+          "format": "wms",
+          "zIndex": 23,
+          "layers": "s2cloudless-2025_3857",
+          "useTimeParameter": true
+        }
+      ],
+      "exclusivitySets": [],
+      "preview": "https://raw.githubusercontent.com/ESA-APEx/apex_geospatial_explorer_configs/refs/heads/main/resources/sentinel.png",
+      "meta": {
+        "description": "",
+        "attribution": {
+          "text": "Sentinel-2 Cloudless by EOX",
+          "url": "https://s2maps.eu"
+        },
+        "categories": []
+      },
+      "id": "sentinel"
+    },
+    {
+      "id": "open-streetmap",
+      "name": "Open StreetMap",
+      "isActive": false,
       "data": [
         {
           "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -35,15 +61,64 @@
           "zIndex": 10
         }
       ],
-      "exclusivitySets": [],
       "meta": {
-        "description": "",
+        "description": "Base layer: Open StreetMap",
         "attribution": {
           "text": "Map data (c) OpenStreetMap",
           "url": "https://www.openstreetmap.org/copyright"
         },
         "categories": []
-      }
+      },
+      "isBaseLayer": true,
+      "exclusivitySets": []
+    },
+    {
+      "id": "era2-2m-air-temperature",
+      "name": "ADAPTA-IF - Maize 2024",
+      "isActive": true,
+      "meta": {
+        "description": "ADAPTA-IF Maize 2024 for Kenya. Map derived from using the WorldCereals framework.",
+        "attribution": {
+          "text": "Assimila"
+        },
+        "categories": [
+          {
+            "label": "Maize",
+            "color": "#60ED02",
+            "value": 1
+          }
+        ],
+        "units": "Maize"
+      },
+      "layout": {
+        "interfaceGroup": "Crop extent",
+        "contentLocation": "infoPanel",
+        "infoPanel": {
+          "legend": {
+            "type": "swatch"
+          },
+          "controls": {
+            "opacitySlider": true,
+            "zoomToCenter": true,
+            "temporalControls": false,
+            "constraintSlider": false,
+            "blendControls": false
+          }
+        },
+        "layerCard": {
+          "toggleable": true
+        }
+      },
+      "data": [
+        {
+          "url": "https://s3.waw3-2.cloudferro.com/swift/v1/LEON-P6/data/cogs/ADAPTA-IF_Maize_Kenya_2024.tif",
+          "format": "cog",
+          "zIndex": 50,
+          "bands": [
+            1
+          ]
+        }
+      ]
     }
   ]
 }
