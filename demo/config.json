@@ -416,14 +416,14 @@
     {
       "serviceId": "solar_pv_detection",
       "serviceProvider": "rayview",
+      "data": [{ "format": "cog", "bands": [1] }],
       "meta": {
-        "description": "Detects solar photovoltaic (PV) installations from a cloud-free Sentinel-2 composite using a deep learning (U-Net) model.",
-        "attribution": {
-          "text": ""
-        }
-      },
+        "description": "",
+        "attribution": { "text": "" },
+        "categories": [{ "color": "#FFDF22", "label": "Solar PV", "value": 1 }]
+        },
       "serviceTitle": "Solar PV detection"
-    },
+      },
     {
       "serviceId": "random_forest_firemapping",
       "serviceProvider": "vito",
