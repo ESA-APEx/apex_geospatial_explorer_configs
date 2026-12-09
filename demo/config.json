@@ -401,6 +401,94 @@
       "serviceId": "timeseries_statistics",
       "serviceProvider": "vito",
       "serviceTitle": "Timeseries Statitics"
+    },
+{
+      "serviceId": "sentinel1_changedetection",
+      "serviceProvider": "gisat",
+      "meta": {
+        "description": "Detects land cover changes from Sentinel-1 SAR backscatter time series using multi-temporal statistics.",
+        "attribution": {
+          "text": ""
+        }
+      },
+      "serviceTitle": "Change detection using Sentinel-1 data"
+    },
+    {
+      "serviceId": "solar_pv_detection",
+      "serviceProvider": "rayview",
+      "meta": {
+        "description": "Detects solar photovoltaic (PV) installations from a cloud-free Sentinel-2 composite using a deep learning (U-Net) model.",
+        "attribution": {
+          "text": ""
+        }
+      },
+      "serviceTitle": "Solar PV detection"
+    },
+    {
+      "serviceId": "random_forest_firemapping",
+      "serviceProvider": "vito",
+      "meta": {
+        "description": "Maps forest fires with a Random Forest classifier based on Sentinel-2 and Sentinel-1 data.",
+        "attribution": {
+          "text": ""
+        }
+      },
+      "serviceTitle": "Forest Fire Mapping using Random Forest based on Sentinel-2 and Sentinel-1 data"
+    },
+    {
+      "serviceId": "variabilitymap",
+      "serviceProvider": "vito",
+      "meta": {
+        "description": "Daily crop performance (variability) maps for agricultural fields.",
+        "attribution": {
+          "text": ""
+        }
+      },
+      "serviceTitle": "Variability maps"
+    },
+    {
+      "serviceId": "scmap",
+      "serviceProvider": "dlr",
+      "meta": {
+        "description": "Composite of bare soil and bare surface pixels, selected per pixel with a combined NDVI/NBR index (PVIR2).",
+        "attribution": {
+          "text": ""
+        }
+      },
+      "serviceTitle": "Bare surface composite (SCMaP)"
+    },
+    {
+      "serviceId": "sentinel1_stats",
+      "serviceProvider": "vito",
+      "meta": {
+        "description": "Calculates the mean, median, minimum and maximum of Sentinel-1 data over the selected period.",
+        "attribution": {
+          "text": ""
+        }
+      },
+      "serviceTitle": "Sentinel-1 statistics"
+    },
+    {
+      "serviceId": "world_agrocommodities",
+      "serviceProvider": "wur",
+      "meta": {
+        "description": "Classifies agricultural activity for specific commodities from Sentinel-1 and Sentinel-2 data with a machine learning model.",
+        "attribution": {
+          "text": ""
+        }
+      },
+      "serviceTitle": "WorldAgroCommodities (WAC) Processing Pipeline"
+    },
+    {
+      "serviceId": "udp_obsgession_w23_lai",
+      "serviceProvider": "obsgession",
+      "meta": {
+        "description": "Leaf area index (LAI) at 10 m resolution for temperate forests, from 2015 onwards, based on Sentinel-2.",
+        "attribution": {
+          "text": ""
+        }
+      },
+      "serviceTitle": "Temperate forests optimized Leaf-Area-Index (LAI)"
     }
   ],
   "services": [
