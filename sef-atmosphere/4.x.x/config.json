@@ -1,5 +1,5 @@
 {
-  "version": "0.26.0-carbon-air-quality-EM2026-draft",
+  "version": "0.27.0-carbon-air-quality-EM2026-draft",
   "exportPrefix": "sef-carbon-air-quality-explorer",
   "layout": {
     "navigation": {
@@ -47,7 +47,7 @@
     {
       "id": "continent-to-chimney",
       "title": "From continent to chimney",
-      "description": "Eight steps on greenhouse gas emissions, from the global CO2 field and methane to inventories, satellite estimates and single plants.",
+      "description": "Nine steps on greenhouse gas emissions, from the global CO2 field and methane to inventories, satellite estimates and single plants.",
       "isActive": false,
       "steps": [
         {
@@ -153,9 +153,35 @@
           }
         },
         {
+          "id": "nox-from-the-air",
+          "content": {
+            "title": "Emissions from the air: NOx",
+            "description": "The same pollutant can also be estimated from measurements. KNMI's [DECSO](https://temis.nl/emissions/region_europe/decso_nrt.php) algorithm works back from the Sentinel-5P NO2 columns, with the wind and a chemistry transport model, to the surface emissions that produced them. This is total NOx for July 2025, in tonnes of nitrogen per km² on a 10 km grid. Cities and industrial areas stand out, and so do the busiest shipping routes, such as the English Channel and the Strait of Gibraltar. The estimate covers all sources together, including soil and fires. Click a cell and open the Charts tab to see its 12 months, each with its uncertainty. From these data, the ESA DECSO-NRT project found that fossil fuel NOx emissions fell by about 10 to 30 % across European countries between 2019 and 2025 ([ESA, September 2026](https://eo4society.esa.int/2026/09/04/early-signs-of-reduced-fossil-fuel-use-in-europe-from-sentinel-5p-nox-emissions/))."
+          },
+          "viewport": {
+            "zoom": 4,
+            "center": [
+              10,
+              48
+            ],
+            "duration": 2000
+          },
+          "activeLayers": [
+            {
+              "id": "nox-tot-decso",
+              "opacity": 0.8,
+              "date": "2025-07-01"
+            }
+          ],
+          "baseLayer": "open-streetmap",
+          "panelState": {
+            "focusLayer": "nox-tot-decso"
+          }
+        },
+        {
           "id": "top-down-co2",
           "content": {
-            "title": "Emissions inferred from the air",
+            "title": "Emissions from the air: CO2",
             "description": "Each dot is a CO2 emission rate estimated from one overpass of NASA's [OCO-2](https://ocov2.jpl.nasa.gov/) or OCO-3. When the narrow track crosses a fresh plume downwind of a large emitter, the extra CO2 across the plume times the wind speed gives the rate. [LSCE](https://www.lsce.ipsl.fr/) produced 1,403 such estimates from 2014 to 2024 for the ESA [World Emission](https://app.world-emission.com/detail/pointSources/co2/co2) project, with the method of [Chevallier et al. (2022)](https://doi.org/10.1029/2021GL097540), each with a 50 % uncertainty. About three quarters are in Asia. A track a few km wide catches few plumes, which is why the Copernicus CO2M satellites will image a wide swath."
           },
           "viewport": {
@@ -313,7 +339,7 @@
           "id": "cropland-nox",
           "content": {
             "title": "Agriculture: NOx from cropland",
-            "description": "Fertilised and manured fields also release NOx. KNMI's [DECSO](https://www.temis.nl/emissions/region_europe/archive_annual_data.php) algorithm estimates emissions from Sentinel-5P NO2 by inverse modelling. This is its cropland share for July 2025, in kg of nitrogen per hectare per year on a 10 km grid. Emissions peak in the growing season. Agricultural air pollutant emissions fall under the [NEC Directive](https://eur-lex.europa.eu/eli/dir/2016/2284/oj), where ammonia is the main agricultural commitment."
+            "description": "Fertilised and manured fields also release NOx. KNMI's [DECSO](https://www.temis.nl/emissions/region_europe/archive_annual_data.php) algorithm estimates emissions from Sentinel-5P NO2 by inverse modelling. This is its cropland share for July 2025, in kg of nitrogen per hectare per year on a 10 km grid. Emissions peak in the growing season. Cropland is one part of the total NOx that DECSO estimates; fuel burning, other soils and fires make up the rest. Agricultural air pollutant emissions fall under the [NEC Directive](https://eur-lex.europa.eu/eli/dir/2016/2284/oj), where ammonia is the main agricultural commitment."
           },
           "viewport": {
             "zoom": 4,
