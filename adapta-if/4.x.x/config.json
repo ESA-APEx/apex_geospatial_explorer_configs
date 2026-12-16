@@ -83,8 +83,8 @@
         },
         "categories": [
           {
-            "label": "Maize",
             "color": "#60ED02",
+            "label": "Maize",
             "value": 1
           }
         ],
@@ -93,6 +93,9 @@
       "layout": {
         "interfaceGroup": "Crop extent",
         "contentLocation": "infoPanel",
+        "layerCard": {
+          "toggleable": true
+        },
         "infoPanel": {
           "legend": {
             "type": "swatch"
@@ -104,19 +107,13 @@
             "constraintSlider": false,
             "blendControls": false
           }
-        },
-        "layerCard": {
-          "toggleable": true
         }
       },
       "data": [
         {
           "url": "https://s3.waw3-2.cloudferro.com/swift/v1/LEON-P6/data/cogs/ADAPTA-IF_Maize_Kenya_2024.tif",
           "format": "cog",
-          "zIndex": 50,
-          "bands": [
-            1
-          ]
+          "zIndex": 50
         }
       ]
     }
