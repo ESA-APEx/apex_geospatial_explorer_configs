@@ -25,7 +25,7 @@
   ],
   "exclusivitySets": [],
   "settings": {
-    "layerFetchTimeoutMs": 7000
+    "layerFetchTimeoutMs": 20000
   },
   "mapConstraints": {
     "zoom": 0,
@@ -1618,192 +1618,6 @@
       }
     },
     {
-      "id": "urban-atlas",
-      "name": "Urban Atlas",
-      "isActive": false,
-      "data": [
-        {
-          "url": "https://image.discomap.eea.europa.eu/arcgis/services/UrbanAtlas/UA_UrbanAtlas_2018/MapServer/WMSServer",
-          "format": "wms",
-          "zIndex": 50,
-          "layers": "Land_Use_Raster1402",
-          "useTimeParameter": true
-        },
-        {
-          "url": "https://image.discomap.eea.europa.eu/arcgis/services/UrbanAtlas/UA_UrbanAtlas_2018/MapServer/WMSServer",
-          "format": "wms",
-          "zIndex": 50,
-          "layers": "Land_Use_vector52160",
-          "useTimeParameter": true
-        }
-      ],
-      "meta": {
-        "description": "High-resolution land use dataset for European Functional Urban Areas, produced by combining very high-resolution satellite imagery with photointerpretation and auxiliary geospatial data. It distinguishes detailed urban fabric, infrastructure, industrial areas, and green spaces. It supports the understanding of internal urban structure (residential, industrial, green areas) and the planning of zoning, redevelopment, and green infrastructure strategies.",
-        "attribution": {
-          "text": "Copernicus Land Monitoring Service (CLMS) – Urban Atlas, European Environment Agency (EEA)",
-          "url": "https://land.copernicus.eu/en/products/urban-atlas/urban-atlas-2018"
-        },
-        "categories": [
-          {
-            "color": "#800000",
-            "label": "Continuous Urban fabric (S.L. > 80%)",
-            "value": 11100
-          },
-          {
-            "color": "#bf0000",
-            "label": "Discontinuous Dense Urban Fabric (S.L.: 50% - 80%)",
-            "value": 11210
-          },
-          {
-            "color": "#ff4040",
-            "label": "Discontinuous Medium Density Urban Fabric (S.L.: 30% - 50%)",
-            "value": 11220
-          },
-          {
-            "color": "#ff8080",
-            "label": "Discontinuous Low Density Urban Fabric (S.L.: 10% - 30%)",
-            "value": 11230
-          },
-          {
-            "color": "#ffbfbf",
-            "label": "Discontinuous very low density urban fabric (S.L. < 10%)",
-            "value": 11240
-          },
-          {
-            "color": "#cc6666",
-            "label": "Isolated Structures",
-            "value": 11300
-          },
-          {
-            "color": "#cc4df2",
-            "label": "Industrial, commercial, public, military and private units",
-            "value": 12100
-          },
-          {
-            "color": "#959595",
-            "label": "Fast transit roads and associated land",
-            "value": 12210
-          },
-          {
-            "color": "#b3b3b3",
-            "label": "Other roads and associated land",
-            "value": 12220
-          },
-          {
-            "color": "#595959",
-            "label": "Railways and associated land",
-            "value": 12230
-          },
-          {
-            "color": "#e6cccc",
-            "label": "Port areas",
-            "value": 12300
-          },
-          {
-            "color": "#e6cce6",
-            "label": "Airports",
-            "value": 12400
-          },
-          {
-            "color": "#734d50",
-            "label": "Mineral extraction and dump sites",
-            "value": 13100
-          },
-          {
-            "color": "#b9a56e",
-            "label": "Construction sites",
-            "value": 13300
-          },
-          {
-            "color": "#874545",
-            "label": "Land without current use",
-            "value": 13400
-          },
-          {
-            "color": "#8cdc00",
-            "label": "Green urban areas",
-            "value": 14100
-          },
-          {
-            "color": "#afd2a5",
-            "label": "Sports and leisure facilities",
-            "value": 14200
-          },
-          {
-            "color": "#ffffa8",
-            "label": "Arable land (annual crops)",
-            "value": 21000
-          },
-          {
-            "color": "#f2a64d",
-            "label": "Arable land (annual crops)",
-            "value": 21000
-          },
-          {
-            "color": "#e6e64d",
-            "label": "Pastures",
-            "value": 23000
-          },
-          {
-            "color": "#ffe64d",
-            "label": "Complex and mixed cultivation patterns",
-            "value": 24000
-          },
-          {
-            "color": "#f2cc80",
-            "label": "Orchards",
-            "value": 25000
-          },
-          {
-            "color": "#008c00",
-            "label": "Forests",
-            "value": 31000
-          },
-          {
-            "color": "#ccf24d",
-            "label": "Herbaceous vegetation associations",
-            "value": 32000
-          },
-          {
-            "color": "#ccffcc",
-            "label": "Herbaceous vegetation associations",
-            "value": 32000
-          },
-          {
-            "color": "#a6a6ff",
-            "label": "Wetlands",
-            "value": 40000
-          },
-          {
-            "color": "#80f2e6",
-            "label": "Water",
-            "value": 50000
-          }
-        ],
-        "units": "Categorical classe"
-      },
-      "layout": {
-        "interfaceGroup": "Urban Mapping",
-        "subinterfaceGroup": "Land Cover & Land Use",
-        "contentLocation": "infoPanel",
-        "layerCard": {
-          "toggleable": true
-        },
-        "infoPanel": {
-          "legend": {
-            "type": "swatch"
-          },
-          "controls": {
-            "opacitySlider": true,
-            "zoomToCenter": true,
-            "temporalControls": false,
-            "constraintSlider": false,
-            "blendControls": false
-          }
-        }
-      }
-    },
-    {
       "id": "extent-of-settlement",
       "name": "Extent of Settlement",
       "isActive": false,
@@ -1814,15 +1628,25 @@
           "zIndex": 50,
           "layers": "WSF_2015",
           "timestamps": [
-            1420066800
-          ]
+            1420070400
+          ],
+          "parameters": {
+            "version": "1.3.0"
+          },
+          "useTimeParameter": false
         },
         {
           "url": "https://geoservice.dlr.de/eoc/land/wms",
           "format": "wms",
           "zIndex": 49,
           "layers": "WSF_2019",
-          "useTimeParameter": true
+          "timestamps": [
+            1546300800
+          ],
+          "parameters": {
+            "version": "1.3.0"
+          },
+          "useTimeParameter": false
         }
       ],
       "meta": {
@@ -1865,7 +1689,10 @@
           "format": "wms",
           "zIndex": 50,
           "layers": "WSF_Evolution",
-          "useTimeParameter": true
+          "parameters": {
+            "version": "1.3.0"
+          },
+          "useTimeParameter": false
         }
       ],
       "meta": {
@@ -2063,7 +1890,10 @@
           "format": "wms",
           "zIndex": 50,
           "layers": "WSF3D_V02_BUILDINGHEIGHT",
-          "useTimeParameter": true
+          "parameters": {
+            "version": "1.3.0"
+          },
+          "useTimeParameter": false
         }
       ],
       "meta": {
@@ -2107,7 +1937,10 @@
           "format": "wms",
           "zIndex": 50,
           "layers": "WSF3D_V02_BUILDINGVOLUME",
-          "useTimeParameter": true
+          "parameters": {
+            "version": "1.3.0"
+          },
+          "useTimeParameter": false
         }
       ],
       "meta": {
@@ -2308,7 +2141,6 @@
           "url": "https://www.lemonde.fr/en/international/visuel/2026/05/22/israel-has-damaged-or-destroyed-45-of-towns-in-southern-lebanon_6753711_4.html"
         },
         "categories": [],
-        "units": "%",
         "colormaps": [
           {
             "min": 0,
@@ -2317,7 +2149,8 @@
             "name": "yiorrd",
             "reverse": true
           }
-        ]
+        ],
+        "units": "%"
       },
       "layout": {
         "interfaceGroup": "Demonstrators",
@@ -41391,9 +41224,6 @@
           "url": "https://gtif-demo.eox.at/explore?indicator=HAUC1&x=1682304.11139&y=6105680.32568&z=7.21675"
         },
         "categories": [],
-        "units": "°C",
-        "min": 0,
-        "max": 40,
         "colormaps": [
           {
             "min": 0,
@@ -41402,7 +41232,10 @@
             "name": "jet",
             "reverse": false
           }
-        ]
+        ],
+        "units": "°C",
+        "min": 0,
+        "max": 40
       },
       "layout": {
         "interfaceGroup": "Demonstrators",
@@ -41688,7 +41521,6 @@
           "url": "https://docs.terrascope.be/DataProducts/Sentinel-3/ProductsOverview.html#sentinel-3-level-3-land-surface-temperature-10-daily-synthesis-product---v1"
         },
         "categories": [],
-        "units": "Kelvin (K)",
         "colormaps": [
           {
             "min": 250,
@@ -41697,7 +41529,8 @@
             "name": "jet",
             "reverse": false
           }
-        ]
+        ],
+        "units": "Kelvin (K)"
       },
       "layout": {
         "interfaceGroup": "Climate Resilience",
@@ -41744,7 +41577,6 @@
           "url": "https://docs.terrascope.be/DataProducts/Sentinel-3/ProductsOverview.html#sentinel-3-level-3-land-surface-temperature-10-daily-synthesis-product---v1"
         },
         "categories": [],
-        "units": "Kelvin (K)",
         "colormaps": [
           {
             "min": 250,
@@ -41753,7 +41585,8 @@
             "name": "jet",
             "reverse": false
           }
-        ]
+        ],
+        "units": "Kelvin (K)"
       },
       "layout": {
         "interfaceGroup": "Climate Resilience",
@@ -42632,8 +42465,6 @@
           "text": "WorldCover via Terrascope"
         },
         "categories": [],
-        "min": 0,
-        "max": 1,
         "colormaps": [
           {
             "min": 0,
@@ -42642,7 +42473,9 @@
             "name": "autumn",
             "reverse": true
           }
-        ]
+        ],
+        "min": 0,
+        "max": 1
       },
       "layout": {
         "interfaceGroup": "Use Cases",
@@ -42701,8 +42534,6 @@
           "text": "WorldCover via Terrascope"
         },
         "categories": [],
-        "min": 0,
-        "max": 1,
         "colormaps": [
           {
             "min": 0,
@@ -42711,7 +42542,9 @@
             "name": "yiorrd",
             "reverse": true
           }
-        ]
+        ],
+        "min": 0,
+        "max": 1
       },
       "layout": {
         "interfaceGroup": "Use Cases",
@@ -42773,8 +42606,6 @@
           "text": "WorldCover via Terrascope"
         },
         "categories": [],
-        "min": 0,
-        "max": 1,
         "colormaps": [
           {
             "min": 0,
@@ -42783,7 +42614,9 @@
             "name": "yiorrd",
             "reverse": true
           }
-        ]
+        ],
+        "min": 0,
+        "max": 1
       },
       "layout": {
         "interfaceGroup": "Use Cases",
@@ -42833,9 +42666,9 @@
           "text": "WorldCover via Terrascope"
         },
         "categories": [],
+        "colormaps": [],
         "min": 0,
-        "max": 1,
-        "colormaps": []
+        "max": 1
       },
       "layout": {
         "interfaceGroup": "Use Cases",
@@ -42869,20 +42702,19 @@
           "url": "https://wmts.datastores.ecmwf.int/teroWmts/cams_global_atmospheric_composition_forecasts/?request=GetCapabilities&service=WMTS",
           "format": "wmts",
           "zIndex": 50,
-          "layers": "cams_global_atmospheric_composition_forecasts/sfc/pm2p5",
+          "layers": "cams_global_atmospheric_composition_forecasts/sfc-multiforecast/pm2p5",
           "version": "1.0.0",
           "opacity": 0.7,
-          "useTimeParameter": true
+          "useTimeParameter": false
         }
       ],
       "meta": {
-        "description": "Fine particulate matter concentration derived from Copernicus Atmosphere Monitoring Service reanalysis and atmospheric chemistry models. It supports assessment of urban air pollution exposure and associated health risks.",
+        "description": "CAMS global forecast of surface PM2.5 mass concentration.",
         "attribution": {
           "text": "Copernicus Atmosphere Monitoring Service (CAMS) / ECMWF",
           "url": "https://atmosphere.copernicus.eu/"
         },
         "categories": [],
-        "units": "µg/m³",
         "colormaps": [
           {
             "min": 0,
@@ -42891,7 +42723,8 @@
             "name": "viridis",
             "reverse": false
           }
-        ]
+        ],
+        "units": "µg/m³"
       },
       "layout": {
         "interfaceGroup": "Air Quality",
@@ -42921,27 +42754,26 @@
     },
     {
       "id": "nitrogen-dioxide-at-surface",
-      "name": "NO2",
+      "name": "NO2 (pressure level)",
       "isActive": false,
       "data": [
         {
           "url": "https://wmts.datastores.ecmwf.int/teroWmts/cams_global_atmospheric_composition_forecasts/?request=GetCapabilities&service=WMTS",
           "format": "wmts",
           "zIndex": 50,
-          "layers": "cams_global_atmospheric_composition_forecasts/pl/no2",
+          "layers": "cams_global_atmospheric_composition_forecasts/pl-multiforecast/no2",
           "version": "1.0.0",
           "opacity": 0.7,
-          "useTimeParameter": true
+          "useTimeParameter": false
         }
       ],
       "meta": {
-        "description": "Surface nitrogen dioxide concentration derived from CAMS atmospheric composition modelling combining satellite observations and chemical transport models. It supports identification of traffic-related pollution hotspots in urban areas.",
+        "description": "CAMS global forecast of nitrogen dioxide mass mixing ratio on pressure levels. The default pressure in the tested service is 850 hPa.",
         "attribution": {
           "text": "Copernicus Atmosphere Monitoring Service (CAMS) / ECMWF",
           "url": "https://atmosphere.copernicus.eu/"
         },
         "categories": [],
-        "units": "µg/kg",
         "colormaps": [
           {
             "min": 0,
@@ -42950,7 +42782,8 @@
             "name": "viridis",
             "reverse": false
           }
-        ]
+        ],
+        "units": "µg/kg"
       },
       "layout": {
         "interfaceGroup": "Air Quality",
@@ -42980,27 +42813,26 @@
     },
     {
       "id": "ozone-at-surface",
-      "name": "O3",
+      "name": "O3 (total column)",
       "isActive": false,
       "data": [
         {
           "url": "https://wmts.datastores.ecmwf.int/teroWmts/cams_global_atmospheric_composition_forecasts/?request=GetCapabilities&service=WMTS",
           "format": "wmts",
           "zIndex": 50,
-          "layers": "cams_global_atmospheric_composition_forecasts/sfc/gtco3",
+          "layers": "cams_global_atmospheric_composition_forecasts/sfc-multiforecast/gtco3",
           "version": "1.0.0",
           "opacity": 0.7,
-          "useTimeParameter": true
+          "useTimeParameter": false
         }
       ],
       "meta": {
-        "description": "Surface ozone concentration estimated from atmospheric chemistry modelling within the CAMS system. It supports evaluation of photochemical pollution dynamics in urban atmospheres.",
+        "description": "CAMS global forecast of total column ozone integrated through the atmosphere.",
         "attribution": {
           "text": "Copernicus Atmosphere Monitoring Service (CAMS) / ECMWF",
           "url": "https://atmosphere.copernicus.eu/"
         },
         "categories": [],
-        "units": "g/m^2",
         "colormaps": [
           {
             "min": 5,
@@ -43009,7 +42841,8 @@
             "name": "viridis",
             "reverse": false
           }
-        ]
+        ],
+        "units": "g/m^2"
       },
       "layout": {
         "interfaceGroup": "Air Quality",
@@ -43064,9 +42897,6 @@
           "url": "https://world-soils.com/"
         },
         "categories": [],
-        "units": "g kg^(-1)",
-        "min": 0,
-        "max": 4000,
         "colormaps": [
           {
             "min": 0,
@@ -43075,7 +42905,10 @@
             "name": "copper",
             "reverse": true
           }
-        ]
+        ],
+        "units": "g kg^(-1)",
+        "min": 0,
+        "max": 4000
       },
       "layout": {
         "interfaceGroup": "Urban Greening",
@@ -43136,9 +42969,6 @@
           "url": "https://browser.apex.esa.int/external/eoresults.esa.int/stac/collections/FCM-GSV-100m/items/FCM-GSV-100m-2020?.asset=asset-product"
         },
         "categories": [],
-        "units": "m³/ha",
-        "min": 0,
-        "max": 800,
         "colormaps": [
           {
             "min": 0,
@@ -43147,7 +42977,10 @@
             "name": "viridis",
             "reverse": false
           }
-        ]
+        ],
+        "units": "m³/ha",
+        "min": 0,
+        "max": 800
       },
       "layout": {
         "interfaceGroup": "Urban Greening",
@@ -43331,9 +43164,6 @@
           "url": "https://ecostress.jpl.nasa.gov/"
         },
         "categories": [],
-        "units": "Kelvin",
-        "min": 0,
-        "max": 40,
         "colormaps": [
           {
             "min": 290,
@@ -43342,7 +43172,10 @@
             "name": "jet",
             "reverse": false
           }
-        ]
+        ],
+        "units": "Kelvin",
+        "min": 0,
+        "max": 40
       },
       "layout": {
         "interfaceGroup": "Use Cases",
@@ -43628,9 +43461,6 @@
           "url": "https://ecostress.jpl.nasa.gov/"
         },
         "categories": [],
-        "units": "Kelvin",
-        "min": 290,
-        "max": 305,
         "colormaps": [
           {
             "min": 290,
@@ -43639,7 +43469,10 @@
             "name": "jet",
             "reverse": false
           }
-        ]
+        ],
+        "units": "Kelvin",
+        "min": 290,
+        "max": 305
       },
       "layout": {
         "interfaceGroup": "Use Cases",
@@ -43775,8 +43608,6 @@
           "text": "WorldCover via Terrascope"
         },
         "categories": [],
-        "min": 0,
-        "max": 1,
         "colormaps": [
           {
             "min": 0,
@@ -43785,7 +43616,9 @@
             "name": "yiorrd",
             "reverse": true
           }
-        ]
+        ],
+        "min": 0,
+        "max": 1
       },
       "layout": {
         "interfaceGroup": "Use Cases",
@@ -43854,8 +43687,6 @@
           "url": "https://browser.dataspace.copernicus.eu/"
         },
         "categories": [],
-        "min": 0,
-        "max": 250,
         "colormaps": [
           {
             "min": 0,
@@ -43864,7 +43695,9 @@
             "name": "summer",
             "reverse": true
           }
-        ]
+        ],
+        "min": 0,
+        "max": 250
       },
       "layout": {
         "interfaceGroup": "Use Cases",
@@ -99751,8 +99584,6 @@
           "url": "https://gtif-ukif.github.io/gtif-ukif-client/"
         },
         "categories": [],
-        "min": 220,
-        "max": 320,
         "colormaps": [
           {
             "min": 220,
@@ -99761,7 +99592,9 @@
             "name": "jet",
             "reverse": false
           }
-        ]
+        ],
+        "min": 220,
+        "max": 320
       },
       "layout": {
         "interfaceGroup": "Demonstrators",
@@ -99987,7 +99820,6 @@
           "url": "https://gtif.esa.int/"
         },
         "categories": [],
-        "units": "kWh/m²/day",
         "colormaps": [
           {
             "min": 0.1,
@@ -99996,7 +99828,8 @@
             "name": "jet",
             "reverse": false
           }
-        ]
+        ],
+        "units": "kWh/m²/day"
       },
       "layout": {
         "interfaceGroup": "Demonstrators",
@@ -100434,44 +100267,11 @@
       "id": "nox-exposure-madrid",
       "name": "NOx Exposure (Madrid)",
       "isActive": false,
-      "meta": {
-        "description": "High-resolution monthly mean nitrogen dioxide (NO2) maps for Madrid, Spain, 2025. ",
-        "attribution": {
-          "text": "CitySatAir project (ESA)",
-          "url": "https://air.lobelia.earth/madrid"
-        },
-        "categories": []
-      },
-      "layout": {
-        "interfaceGroup": "Demonstrators",
-        "subinterfaceGroup": "CitySatAir Project",
-        "contentLocation": "infoPanel",
-        "layerCard": {
-          "toggleable": true
-        },
-        "infoPanel": {
-          "legend": {
-            "type": "image",
-            "url": "https://sef-prod-public.obs.eu-nl.otc.t-systems.com/urban/NOx_madrid_legend.png"
-          },
-          "controls": {
-            "opacitySlider": true,
-            "zoomToCenter": true,
-            "temporalControls": true
-          }
-        }
-      },
       "data": [
         {
           "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-01-01.tif",
           "format": "cog",
           "zIndex": 50,
-          "bands": [
-            1,
-            2,
-            3
-          ],
-          "convertToRGB": true,
           "style": {
             "variables": {
               "rBand": 1,
@@ -100575,18 +100375,18 @@
           },
           "timestamps": [
             1735686000
-          ]
-        },
-        {
-          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-02-01.tif",
-          "format": "cog",
-          "zIndex": 50,
+          ],
           "bands": [
             1,
             2,
             3
           ],
-          "convertToRGB": true,
+          "convertToRGB": true
+        },
+        {
+          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-02-01.tif",
+          "format": "cog",
+          "zIndex": 50,
           "style": {
             "variables": {
               "rBand": 1,
@@ -100690,18 +100490,18 @@
           },
           "timestamps": [
             1738364400
-          ]
-        },
-        {
-          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-03-01.tif",
-          "format": "cog",
-          "zIndex": 50,
+          ],
           "bands": [
             1,
             2,
             3
           ],
-          "convertToRGB": true,
+          "convertToRGB": true
+        },
+        {
+          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-03-01.tif",
+          "format": "cog",
+          "zIndex": 50,
           "style": {
             "variables": {
               "rBand": 1,
@@ -100805,18 +100605,18 @@
           },
           "timestamps": [
             1740783600
-          ]
-        },
-        {
-          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-04-01.tif",
-          "format": "cog",
-          "zIndex": 50,
+          ],
           "bands": [
             1,
             2,
             3
           ],
-          "convertToRGB": true,
+          "convertToRGB": true
+        },
+        {
+          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-04-01.tif",
+          "format": "cog",
+          "zIndex": 50,
           "style": {
             "variables": {
               "rBand": 1,
@@ -100920,18 +100720,18 @@
           },
           "timestamps": [
             1743458400
-          ]
-        },
-        {
-          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-05-01.tif",
-          "format": "cog",
-          "zIndex": 50,
+          ],
           "bands": [
             1,
             2,
             3
           ],
-          "convertToRGB": true,
+          "convertToRGB": true
+        },
+        {
+          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-05-01.tif",
+          "format": "cog",
+          "zIndex": 50,
           "style": {
             "variables": {
               "rBand": 1,
@@ -101035,18 +100835,18 @@
           },
           "timestamps": [
             1746050400
-          ]
-        },
-        {
-          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-06-01.tif",
-          "format": "cog",
-          "zIndex": 50,
+          ],
           "bands": [
             1,
             2,
             3
           ],
-          "convertToRGB": true,
+          "convertToRGB": true
+        },
+        {
+          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-06-01.tif",
+          "format": "cog",
+          "zIndex": 50,
           "style": {
             "variables": {
               "rBand": 1,
@@ -101150,18 +100950,18 @@
           },
           "timestamps": [
             1748728800
-          ]
-        },
-        {
-          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-07-01.tif",
-          "format": "cog",
-          "zIndex": 50,
+          ],
           "bands": [
             1,
             2,
             3
           ],
-          "convertToRGB": true,
+          "convertToRGB": true
+        },
+        {
+          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-07-01.tif",
+          "format": "cog",
+          "zIndex": 50,
           "style": {
             "variables": {
               "rBand": 1,
@@ -101265,18 +101065,18 @@
           },
           "timestamps": [
             1751320800
-          ]
-        },
-        {
-          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-08-01.tif",
-          "format": "cog",
-          "zIndex": 50,
+          ],
           "bands": [
             1,
             2,
             3
           ],
-          "convertToRGB": true,
+          "convertToRGB": true
+        },
+        {
+          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-08-01.tif",
+          "format": "cog",
+          "zIndex": 50,
           "style": {
             "variables": {
               "rBand": 1,
@@ -101380,18 +101180,18 @@
           },
           "timestamps": [
             1753999200
-          ]
-        },
-        {
-          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-09-01.tif",
-          "format": "cog",
-          "zIndex": 50,
+          ],
           "bands": [
             1,
             2,
             3
           ],
-          "convertToRGB": true,
+          "convertToRGB": true
+        },
+        {
+          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-09-01.tif",
+          "format": "cog",
+          "zIndex": 50,
           "style": {
             "variables": {
               "rBand": 1,
@@ -101495,18 +101295,18 @@
           },
           "timestamps": [
             1756677600
-          ]
-        },
-        {
-          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-10-01.tif",
-          "format": "cog",
-          "zIndex": 50,
+          ],
           "bands": [
             1,
             2,
             3
           ],
-          "convertToRGB": true,
+          "convertToRGB": true
+        },
+        {
+          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-10-01.tif",
+          "format": "cog",
+          "zIndex": 50,
           "style": {
             "variables": {
               "rBand": 1,
@@ -101610,18 +101410,18 @@
           },
           "timestamps": [
             1759269600
-          ]
-        },
-        {
-          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-11-01.tif",
-          "format": "cog",
-          "zIndex": 50,
+          ],
           "bands": [
             1,
             2,
             3
           ],
-          "convertToRGB": true,
+          "convertToRGB": true
+        },
+        {
+          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-11-01.tif",
+          "format": "cog",
+          "zIndex": 50,
           "style": {
             "variables": {
               "rBand": 1,
@@ -101725,18 +101525,18 @@
           },
           "timestamps": [
             1761951600
-          ]
-        },
-        {
-          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-12-01.tif",
-          "format": "cog",
-          "zIndex": 50,
+          ],
           "bands": [
             1,
             2,
             3
           ],
-          "convertToRGB": true,
+          "convertToRGB": true
+        },
+        {
+          "url": "https://s3.waw3-1.cloudferro.com/lobelia-air-public/madrid/historical-cog/2025-12-01.tif",
+          "format": "cog",
+          "zIndex": 50,
           "style": {
             "variables": {
               "rBand": 1,
@@ -101840,10 +101640,237 @@
           },
           "timestamps": [
             1764543600
-          ]
+          ],
+          "bands": [
+            1,
+            2,
+            3
+          ],
+          "convertToRGB": true
         }
       ],
+      "meta": {
+        "description": "High-resolution monthly mean nitrogen dioxide (NO2) maps for Madrid, Spain, 2025. ",
+        "attribution": {
+          "text": "CitySatAir project (ESA)",
+          "url": "https://air.lobelia.earth/madrid"
+        },
+        "categories": []
+      },
+      "layout": {
+        "interfaceGroup": "Demonstrators",
+        "subinterfaceGroup": "CitySatAir Project",
+        "contentLocation": "infoPanel",
+        "layerCard": {
+          "toggleable": true
+        },
+        "infoPanel": {
+          "legend": {
+            "type": "image",
+            "url": "https://sef-prod-public.obs.eu-nl.otc.t-systems.com/urban/NOx_madrid_legend.png"
+          },
+          "controls": {
+            "opacitySlider": true,
+            "zoomToCenter": true,
+            "temporalControls": true
+          }
+        }
+      },
       "timeframe": "Months"
+    },
+    {
+      "id": "urban-atlas",
+      "name": "Urban Atlas",
+      "isActive": false,
+      "data": [
+        {
+          "url": "https://mapserver.dataspace.copernicus.eu/ogc",
+          "format": "wms",
+          "zIndex": 50,
+          "layers": "UA_LCU_2018_RASTER",
+          "parameters": {
+            "version": "1.3.0"
+          },
+          "useTimeParameter": false
+        },
+        {
+          "url": "https://mapserver.dataspace.copernicus.eu/ogc",
+          "format": "wms",
+          "zIndex": 50,
+          "layers": "UA_LCU_2018_VECTOR",
+          "parameters": {
+            "version": "1.3.0"
+          },
+          "useTimeParameter": false
+        }
+      ],
+      "meta": {
+        "description": "High-resolution land use dataset for European Functional Urban Areas, produced by combining very high-resolution satellite imagery with photointerpretation and auxiliary geospatial data. It distinguishes detailed urban fabric, infrastructure, industrial areas, and green spaces. It supports the understanding of internal urban structure (residential, industrial, green areas) and the planning of zoning, redevelopment, and green infrastructure strategies.",
+        "attribution": {
+          "text": "Copernicus Land Monitoring Service (CLMS) – Urban Atlas, European Environment Agency (EEA)",
+          "url": "https://land.copernicus.eu/en/products/urban-atlas/urban-atlas-2018"
+        },
+        "categories": [
+          {
+            "color": "#800000",
+            "label": "Continuous Urban fabric (S.L. > 80%)",
+            "value": 11100
+          },
+          {
+            "color": "#bf0000",
+            "label": "Discontinuous Dense Urban Fabric (S.L.: 50% - 80%)",
+            "value": 11210
+          },
+          {
+            "color": "#ff4040",
+            "label": "Discontinuous Medium Density Urban Fabric (S.L.: 30% - 50%)",
+            "value": 11220
+          },
+          {
+            "color": "#ff8080",
+            "label": "Discontinuous Low Density Urban Fabric (S.L.: 10% - 30%)",
+            "value": 11230
+          },
+          {
+            "color": "#ffbfbf",
+            "label": "Discontinuous very low density urban fabric (S.L. < 10%)",
+            "value": 11240
+          },
+          {
+            "color": "#cc6666",
+            "label": "Isolated Structures",
+            "value": 11300
+          },
+          {
+            "color": "#cc4df2",
+            "label": "Industrial, commercial, public, military and private units",
+            "value": 12100
+          },
+          {
+            "color": "#959595",
+            "label": "Fast transit roads and associated land",
+            "value": 12210
+          },
+          {
+            "color": "#b3b3b3",
+            "label": "Other roads and associated land",
+            "value": 12220
+          },
+          {
+            "color": "#595959",
+            "label": "Railways and associated land",
+            "value": 12230
+          },
+          {
+            "color": "#e6cccc",
+            "label": "Port areas",
+            "value": 12300
+          },
+          {
+            "color": "#e6cce6",
+            "label": "Airports",
+            "value": 12400
+          },
+          {
+            "color": "#734d50",
+            "label": "Mineral extraction and dump sites",
+            "value": 13100
+          },
+          {
+            "color": "#b9a56e",
+            "label": "Construction sites",
+            "value": 13300
+          },
+          {
+            "color": "#874545",
+            "label": "Land without current use",
+            "value": 13400
+          },
+          {
+            "color": "#8cdc00",
+            "label": "Green urban areas",
+            "value": 14100
+          },
+          {
+            "color": "#afd2a5",
+            "label": "Sports and leisure facilities",
+            "value": 14200
+          },
+          {
+            "color": "#ffffa8",
+            "label": "Arable land (annual crops)",
+            "value": 21000
+          },
+          {
+            "color": "#f2a64d",
+            "label": "Arable land (annual crops)",
+            "value": 21000
+          },
+          {
+            "color": "#e6e64d",
+            "label": "Pastures",
+            "value": 23000
+          },
+          {
+            "color": "#ffe64d",
+            "label": "Complex and mixed cultivation patterns",
+            "value": 24000
+          },
+          {
+            "color": "#f2cc80",
+            "label": "Orchards",
+            "value": 25000
+          },
+          {
+            "color": "#008c00",
+            "label": "Forests",
+            "value": 31000
+          },
+          {
+            "color": "#ccf24d",
+            "label": "Herbaceous vegetation associations",
+            "value": 32000
+          },
+          {
+            "color": "#ccffcc",
+            "label": "Herbaceous vegetation associations",
+            "value": 32000
+          },
+          {
+            "color": "#a6a6ff",
+            "label": "Wetlands",
+            "value": 40000
+          },
+          {
+            "color": "#80f2e6",
+            "label": "Water",
+            "value": 50000
+          }
+        ],
+        "units": "Categorical classe"
+      },
+      "layout": {
+        "interfaceGroup": "Urban Mapping",
+        "subinterfaceGroup": "Land Cover & Land Use",
+        "contentLocation": "infoPanel",
+        "layerCard": {
+          "toggleable": true
+        },
+        "infoPanel": {
+          "legend": {
+            "type": "image",
+            "url": "https://mapserver.dataspace.copernicus.eu/ogc?language=eng&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=UA_LCU_2018_VECTOR&format=image/png&STYLE=clms_ua_land-cover-land-use_europe_V025ha_3yearly_v1_2018"
+          },
+          "controls": {
+            "opacitySlider": true,
+            "zoomToCenter": true,
+            "temporalControls": false,
+            "constraintSlider": false,
+            "blendControls": false
+          }
+        }
+      },
+      "isBaseLayer": false
     }
   ]
 }
